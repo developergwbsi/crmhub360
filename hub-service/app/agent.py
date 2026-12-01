@@ -1005,8 +1005,12 @@ def _email_html(text: str, persona: str, role: str, company: str, slug: str = ""
                   f"<div style='font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6366f1;font-weight:700;margin-bottom:4px'>Presentación</div>"
                   f"<div style='font-size:17px;font-weight:700;color:#0f172a;margin-bottom:4px'>{e(title)}</div>"
                   f"<div style='font-size:13.5px;line-height:1.5;color:#475569;margin-bottom:12px'>{e(p.get('summary') or '')}</div>"
-                  f"<a href='{e(p['url'])}' style='display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:8px'>Ver la presentación</a>"
-                  + ("<span style='font-size:12.5px;color:#64748b;margin-left:12px'>También va adjunta en PDF</span>" if pdf else "") + "</td></tr></table>")
+                  f"<a href='{e(p['url'])}' style='display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:8px;margin:0 8px 8px 0'>Ver la presentación</a>"
+                  + (f"<a href='https://wa.me/{e(wa)}?text={wa_text}' style='display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:8px;margin:0 0 8px 0'>Escribir por WhatsApp</a>" if (wa and "wa.me/" not in text) else "")
+                  + ("<div style='font-size:12.5px;color:#64748b;margin-top:2px'>La presentación también va adjunta en PDF" + (f" · ¿No abre WhatsApp? Escríbenos al +{e(wa)}" if wa else "") + "</div>" if pdf or wa else "") + "</td></tr></table>")
+    if wa and not cards and "wa.me/" not in text:   # sin presentación: igual debe haber un botón claro para chatear
+        boxes += (f"<p style='margin:6px 0 16px'><a href='https://wa.me/{e(wa)}?text={wa_text}' style='display:inline-block;background:#16a34a;color:#ffffff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 22px;border-radius:8px'>Escribir por WhatsApp</a>"
+                  f"<br><span style='font-size:12.5px;color:#64748b'>¿No abre? Escríbenos al +{e(wa)}</span></p>")
     ini = e((persona or company or "?").strip()[:1].upper())
     wab = (f"<a href='https://wa.me/{e(wa)}?text={wa_text}' style='color:#16a34a;text-decoration:none;font-weight:600'>Escríbeme por WhatsApp</a> <span style='color:#64748b'>(+{e(wa)})</span>" if wa else "")
     sig = ("<table role='presentation' cellpadding='0' cellspacing='0' style='margin-top:6px;border-top:1px solid #e5e9f5;padding-top:14px;width:100%'><tr>"

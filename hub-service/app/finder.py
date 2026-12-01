@@ -90,20 +90,65 @@ ZONAS = ["Chapinero", "Teusaquillo", "Barrios Unidos", "Puente Aranda", "Kennedy
 CHAINS = 1500   # negocios con más reseñas que esto suelen ser cadenas grandes: no son el cliente
 
 
-def _maps_queries(tenant: dict, niches: list[str], k: int) -> list[str]:
-    """Consultas «rubro + zona» que aún no se hicieron en los últimos 45 días (settings.finder.maps_done). Ciudad: settings.finder.city (por defecto Bogotá)."""
+CITIES = [{"city": "Bogotá", "country": "CO"}, {"city": "Medellín", "country": "CO"}, {"city": "Cali", "country": "CO"}, {"city": "Barranquilla", "country": "CO"}, {"city": "Lima", "country": "PE"}]
+
+
+def _maps_queries(tenant: dict, niches: list[str], k: int) -> list[tuple]:
+    """Consultas «rubro + zona + ciudad» que aún no se hicieron en los últimos 45 días (settings.finder.maps_done). Ciudades: settings.finder.cities
+    ([{city, country}], por defecto Bogotá, Medellín, Cali, Barranquilla y Lima); se turnan para que todas tengan cupo. Bogotá se recorre por barrios.
+    Devuelve (rubro, consulta, país, gl)."""
     st = ((tenant.get("settings") or {}).get("finder") or {})
-    city = str(st.get("city") or "Bogotá")
+    cities = [c for c in (st.get("cities") or ([{"city": st["city"], "country": "CO"}] if st.get("city") else CITIES)) if isinstance(c, dict) and c.get("city")]
     lim = datetime.now(timezone.utc).timestamp() - 45 * 86400
     done = {q for q, t in (st.get("maps_done") or {}).items() if t > lim}
-    zonas = list(st.get("zones") or (ZONAS_PRIO + ZONAS)) if city.lower().startswith("bogot") else [""]
+    per = []
+    for c in cities:
+        city, cc = str(c["city"]), str(c.get("country") or "CO").upper()[:2]
+        zonas = list(st.get("zones") or (ZONAS_PRIO + ZONAS)) if city.lower().startswith("bogot") else [""]
+        lst = []
+        for z in zonas:
+            for n in niches:
+                q = f"{n} {z} {city}".replace("  ", " ").strip()
+                if q not in done:
+                    lst.append((n, q, cc, cc.lower()))
+        per.append(lst)
     out = []
-    for z in zonas:
-        for n in niches:
-            q = f"{n} {z} {city}".replace("  ", " ").strip()
-            if q not in done:
-                out.append((n, q))
-    return out[:k]
+    while any(per) and len(out) < k:   # una consulta de cada ciudad por turno
+        for lst in per:
+            if lst and len(out) < k:
+                out.append(lst.pop(0))
+    return out
+
+
+async def _find_sites(eng: dict, rows: list[dict], tenant: dict, limit: int = 12) -> int:
+    """A los negocios sin sitio propio les busca su página en internet (nombre + ciudad) para poder leer de ahí el correo que publican.
+    Solo se acepta un resultado que sea sitio propio (no red social ni directorio) y cuyo dominio o título se parezca al nombre del negocio."""
+    from . import sitescan, wallet
+    todo = [r for r in rows if not r.get("sitio") and not r.get("correo")][:limit]
+    if not todo:
+        return 0
+    if eng.get("source") != "own":
+        try:
+            wallet.charge(tenant, "search", len(todo), note="Búsqueda de la web de negocios")
+        except Exception:
+            return 0
+
+    def key(t: str) -> set:
+        return {w for w in re.findall(r"[a-záéíóúñ0-9]{4,}", (t or "").lower()) if w not in ("pasteleria", "reposteria", "panaderia", "pastelería", "repostería", "panadería", "cafe", "café", "bogota", "bogotá", "tortas", "postres", "artesanal")}
+
+    async def one(r):
+        try:
+            res = await searchengines.search(eng, f"{r['empresa']} {str(r.get('ciudad') or '')[-30:]}", 6)
+        except Exception:
+            return 0
+        k = key(r["empresa"].split("|")[0])
+        for x in res:
+            u = x.get("url") or ""
+            if sitescan.own_site(u) and k and (k & key(sitescan.host_of(u).replace(".", " ").replace("-", " ")) or len(k & key(x.get("title"))) >= 2):
+                r["sitio"] = u[:200]
+                return 1
+        return 0
+    return sum(await asyncio.gather(*(one(r) for r in todo)))
 
 
 async def run_maps(tenant: dict, cfg: dict, eng: dict, niches: list[str], n: int) -> dict:
@@ -117,13 +162,13 @@ async def run_maps(tenant: dict, cfg: dict, eng: dict, niches: list[str], n: int
         return {"found": 0, "ready": 0, "rejected": 0, "reason": "Ya se recorrieron todas las zonas de estos rubros; se repetirán en unas semanas."}
     if eng.get("source") != "own":
         wallet.charge(tenant, "search", len(qs), note="Búsqueda de negocios en mapas")
-    res = await asyncio.gather(*(searchengines.places(eng, q) for _, q in qs), return_exceptions=True)
+    res = await asyncio.gather(*(searchengines.places(eng, q, gl=gl) for _, q, _, gl in qs), return_exceptions=True)
     if all(isinstance(r, Exception) for r in res):
         raise res[0]
     with db.pool.connection() as c:
         seen = {(r["company"] or "").lower() for r in c.execute("SELECT company FROM prospects WHERE tenant=%s", (slug,)).fetchall()}
     rows, doms = [], set()
-    for (nich, q), r in zip(qs, res):
+    for (nich, q, cc, _gl), r in zip(qs, res):
         if isinstance(r, Exception):
             continue
         for p in r:
@@ -135,11 +180,12 @@ async def run_maps(tenant: dict, cfg: dict, eng: dict, niches: list[str], n: int
                 continue   # sucursales de la misma empresa: una sola
             doms.add(dom) if dom else None
             seen.add(name.lower())
-            rows.append({"nombre": name, "empresa": name, "correo": "", "telefono": str(p.get("phoneNumber") or ""), "pais": "CO", "sector": nich,
+            rows.append({"nombre": name, "empresa": name, "correo": "", "telefono": str(p.get("phoneNumber") or ""), "pais": cc, "sector": nich,
                          "fuente_url": ("https://www.google.com/maps/search/?api=1&query=" + (name + " " + str(p.get("address") or "")).replace(" ", "+"))[:300],
                          "sitio": site[:200], "por_que": f"Negocio de «{nich}» (Google Maps, {p.get('rating', '?')}★) en {q}", "ciudad": str(p.get("address") or "")[:80]})
     rows.sort(key=lambda x: not x["sitio"])   # primero los que tienen sitio web: de ahí sale el correo
     rows = rows[: max(n * 3, 30)]
+    found_sites = await _find_sites(eng, rows, tenant)
     improved = await sitescan.complete(rows)
     con_correo = [x for x in rows if x.get("correo")]
     rows = con_correo[:n] + [x for x in rows if not x.get("correo") and x.get("telefono")][: max(0, n // 3)]
@@ -149,11 +195,11 @@ async def run_maps(tenant: dict, cfg: dict, eng: dict, niches: list[str], n: int
         c.execute("UPDATE prospects SET origin='finder', found_by='serper-maps' WHERE tenant=%s AND batch=%s", (slug, batch))
     now = datetime.now(timezone.utc).timestamp()
     md = {q: t for q, t in (((tenant.get("settings") or {}).get("finder") or {}).get("maps_done") or {}).items() if t > now - 45 * 86400}
-    md.update({q: now for _, q in qs})
+    md.update({q: now for _, q, _, _ in qs})
     _save(slug, {"maps_done": md, "last_run": {"at": datetime.now(timezone.utc).isoformat(), "found": len(rows), "ready": out["ready"], "batch": batch}})
     await sitescan.backfill(slug)
     await prospects.enrich_pending(tenant, limit=n)
-    return {"site_improved": improved, "found": len(rows), "con_correo": len(con_correo), "queries": [q for _, q in qs], **out}
+    return {"site_improved": improved, "sites_found": found_sites, "found": len(rows), "con_correo": len(con_correo), "queries": [x[1] for x in qs], **out}
 
 
 async def run(tenant: dict, limit: int | None = None) -> dict:

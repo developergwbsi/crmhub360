@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.49] - 2026-12-01
+
+### Añadido
+- El buscador recorre Bogotá (por barrios), Medellín, Cali, Barranquilla y Lima, turnando las ciudades en cada corrida (configurable en `finder.cities`); los prospectos de Lima quedan con país Perú.
+- A los negocios que Google Maps trae sin sitio web (pastelerías pequeñas), el buscador les busca su página en internet y lee de ahí el correo que publican, para poder convertirlos en leads.
+
+### Corregido
+- En los correos del comercial virtual, el WhatsApp ahora es un botón verde «Escribir por WhatsApp» junto al de la presentación (con el número a la vista por si no abre); antes solo era un enlace pequeño en la firma.
+- En los correos del comercial virtual, el WhatsApp ahora es un botón verde «Escribir por WhatsApp» junto al de la presentación (con el número a la vista por si no abre); antes solo era un enlace pequeño en la firma.
+- Las tarjetas de presentación de los correos muestran una descripción pensada para el prospecto (el Portafolio y Crm Hub 360 traían un texto interno).
+
 ## [1.27.48] - 2026-11-30
 
 ### Añadido
