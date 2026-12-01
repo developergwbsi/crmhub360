@@ -523,15 +523,32 @@ def default_pages(company: str, wa: str) -> list[dict]:
             + _cards([("B", "Crea tus bots", "Armas el bot de tu negocio dentro de la plataforma: qué dice, qué ofrece y cómo atiende, sin programar."),
                       ("T", "Trae los que ya tienes", "Si ya tienes bots, los puedes traer a la plataforma para manejarlos desde un solo lugar."),
                       ("A", "Un agente entrenado que reemplaza al humano", "Un agente de IA entrenado con tu negocio responde las consultas del día a día y pasa a una persona solo lo que lo necesita."),
-                      ("R", "Pagas por recarga", "Recargas saldo y lo usas según el consumo de tus bots: sin mensualidades que pagar cuando no los usas.")])
-            + '<h2 id="como">Lo que tu bot puede hacer por ti</h2>'
+                      ("R", "Créditos por recarga", "Recargas créditos (1 crédito equivale a un mensaje enviado), a mano o en automático cuando el saldo baja, y ves el historial de consumo.")])
+            + '<h2 id="como">Así conversa un bot de agenda y reservas</h2><p class="lead">Un flujo real de la plataforma, con datos de ejemplo: saluda, ofrece tres opciones, toma los datos y confirma. Si el cliente pide hablar con alguien, lo pasa a un asesor.</p>'
+            + '<div class="fig"><svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Flujo del chatbot: bienvenida, menú, datos, confirmación y cierre"><style>.n{fill:#fff;stroke:#c7d2fe;stroke-width:1.5}.t{font:600 12px Arial;fill:#0f172a}.s{font:11px Arial;fill:#475569}.l{stroke:#6366f1;stroke-width:2;fill:none}</style>'
+            '<rect class="n" x="10" y="95" width="110" height="52" rx="10"/><text class="t" x="22" y="117">Bienvenida</text><text class="s" x="22" y="134">Saluda al cliente</text>'
+            '<rect class="n" x="160" y="95" width="120" height="52" rx="10"/><text class="t" x="172" y="117">Menú</text><text class="s" x="172" y="134">3 opciones</text>'
+            '<rect class="n" x="330" y="20" width="120" height="48" rx="10"/><text class="t" x="342" y="41">Nombre</text><text class="s" x="342" y="57">Pide los datos</text>'
+            '<rect class="n" x="330" y="100" width="120" height="48" rx="10"/><text class="t" x="342" y="121">Consultar / cancelar</text><text class="s" x="342" y="137">Pasa a un asesor</text>'
+            '<rect class="n" x="330" y="180" width="120" height="48" rx="10"/><text class="t" x="342" y="201">Hablar con asesor</text><text class="s" x="342" y="217">Pasa a una persona</text>'
+            '<rect class="n" x="490" y="20" width="110" height="48" rx="10"/><text class="t" x="502" y="41">Teléfono y fecha</text><text class="s" x="502" y="57">Día y hora</text>'
+            '<rect class="n" x="640" y="20" width="110" height="48" rx="10"/><text class="t" x="652" y="41">Confirmación</text><text class="s" x="652" y="57">Cierre amable</text>'
+            '<path class="l" d="M120 121H160M280 110C305 110 305 44 330 44M280 121H330M280 132C305 132 305 204 330 204M450 44H490M600 44H640"/></svg><div class="cap">Flujo «Reservas y agendas» de Bots360Hub (ejemplo).</div></div>'
+            + '<h2>Lo que tu bot puede hacer por ti</h2>'
             + _cards([("P", "Toma de pedidos", "El cliente elige, confirma y te llega el pedido completo, sin que nadie conteste chat por chat."),
                       ("R", "Reservas", "Reserva mesas, espacios o encargos con fecha y hora, con confirmación al instante."),
                       ("G", "Agenda", "Citas y turnos con horarios libres y recordatorios para que menos clientes falten."),
                       ("V", "Ventas", "Muestra tu catálogo, responde dudas y acompaña al cliente hasta el cierre."),
                       ("S", "Atención al cliente", "Responde preguntas frecuentes, horarios y ubicación las 24 horas, y escala a una persona cuando hace falta."),
                       ("E", "Experiencia en la región", "Lo hemos implementado en Perú y Colombia, adaptado a la forma de comprar de cada país.")])
+            + '<h2>Agentes de IA listos para usar</h2><p class="lead">Además de los flujos, la plataforma trae agentes de IA que puedes activar, probar y clonar, con Claude o GPT.</p>'
+            + _cards([("S", "Soporte al cliente", "Atiende quejas, da seguimiento a los casos y escala a una persona cuando hace falta."),
+                      ("I", "Información y preguntas frecuentes", "Responde horarios, ubicación y políticas de tu negocio."),
+                      ("C", "Agendamiento de citas", "Recoge los datos, valida disponibilidad y confirma la asistencia."),
+                      ("F", "Posventa y fidelización", "Seguimiento después de la compra, satisfacción y retención de clientes.")])
+            + '<p class="lead">El editor visual ofrece 25 tipos de paso (mensajes, preguntas, botones, listas, fechas, catálogo, pedidos, citas, direcciones, pagos y más) y el bot funciona en WhatsApp, chat web y Telegram.</p>'
             + '<h2>Ideal para pastelerías y panaderías</h2><p class="lead">Las tortas por encargo, los pedidos para fechas especiales y las preguntas de «¿tienen disponible…?» llegan todos por WhatsApp. Un bot toma el encargo (sabor, tamaño, fecha, dedicatoria y entrega), confirma la reserva y deja tu equipo libre para hornear y decorar.</p>'
+            + '<p class="lead"><b>Así sería el flujo de una pastelería</b> (ejemplo): el bot saluda y ofrece «Pedir una torta», «Consultar mi pedido» y «Hablar con alguien». Si pide torta, pregunta el nombre, el sabor y el tamaño, el día y la hora de entrega y el celular, y responde: «Listo, tu encargo fue recibido. Te confirmaremos pronto».</p>'
             + _cards([("1", "Encargos de tortas", "Sabor, tamaño, fecha de entrega y mensaje, todo en una conversación guiada."),
                       ("2", "Reservas y recogida", "Tu cliente reserva el día y la hora para recoger, o pide domicilio."),
                       ("3", "Catálogo y precios", "Muestra tus productos con foto y responde lo de siempre sin que tengas que escribirlo cada vez."),

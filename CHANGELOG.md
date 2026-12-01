@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.46] - 2026-11-30
+
+### Cambiado
+- La presentación de Bots360Hub muestra el flujo real de agenda y reservas (con su versión para pastelerías), los 4 agentes de IA de la plataforma y los créditos por recarga, según lo que ofrece la plataforma hoy.
+
 ## [1.27.45] - 2026-11-30
 
 ### Añadido
