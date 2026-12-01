@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.48] - 2026-11-30
+
+### Añadido
+- Nueva presentación **Portafolio DigitalAlliance Hub** (con PDF): resume los cuatro productos, enlaza a cada uno y trae una guía «¿cuál es para mí?». El comercial virtual la usa como único enlace del primer correo cuando el negocio podría usar varios productos, y no manda más de un enlace ni un PDF por correo.
+
+### Cambiado
+- Las presentaciones y brochures dejan de usar letras en cuadritos: cada tarjeta lleva un icono propio según su tema.
+
+### Corregido
+- El diagrama del flujo de Bots360Hub salía roto en el PDF (letras gigantes sobre las cajas); ahora se dibuja igual en la página y en el PDF.
+
 ## [1.27.47] - 2026-11-30
 
 ### Corregido

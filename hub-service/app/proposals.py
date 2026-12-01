@@ -91,7 +91,7 @@ def catalog_text(tenant: str) -> str:
         return ""
     lines = "\n".join(f"- {c['title']} ({c['kind']}): {c['url']} — {c['summary']}" for c in cat)
     return ("\n\nMATERIAL QUE PUEDES COMPARTIR (usa SOLO estos enlaces, tal cual; no inventes otros):\n" + lines +
-            "\nCuándo usarlo: en el PRIMER correo incluye UN SOLO enlace de material (menos enlaces llegan mejor): si la ficha trae «Oferta indicada por el equipo», el de ese producto; si no, el de Crm Hub 360, el que más se impulsa. "
+            "\nCuándo usarlo: en el PRIMER correo incluye UN SOLO enlace de material (menos enlaces llegan mejor): si la ficha trae «Oferta indicada por el equipo», el de ese producto; si el negocio podría usar varios productos o no está claro cuál, el del Portafolio (resume los cuatro con una guía para elegir); si no, el de Crm Hub 360, el que más se impulsa. Nunca mandes más de un enlace ni más de un PDF en el mismo correo; los demás productos se mencionan en una frase y se presentan en el siguiente mensaje. "
             "Preséntalo con una frase como «Aquí puedes ver cómo funciona». Si el lead trae un «producto recomendado» distinto, menciónalo en una frase SIN enlace. El PDF del material se adjunta solo; no digas que lo enviarás aparte. "
             "Si la persona pide información, una propuesta o una demo, envía el enlace correspondiente y propón dos horarios para una videollamada de 15 minutos. Nunca des precios ni prometas resultados.")
 
@@ -167,7 +167,7 @@ h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0 0 14px;letter-spacing
 h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;margin:46px 0 8px}.lead{color:var(--mut);max-width:700px;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:10px 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
-.ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;font-weight:800}
+.ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;display:grid;place-items:center;font-weight:800}.ic svg{width:22px;height:22px;display:block}
 .fig{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:16px 0}.fig svg{width:100%;height:auto;display:block}.fig img.wide{max-width:100%;border:1px solid var(--line)}.fig img{width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:14px}.phones{text-align:center;margin:16px 0 4px}.phones img{display:inline-block;vertical-align:top;width:31%;max-width:230px;margin:0 1%;border:1px solid var(--line);border-radius:16px}.cap{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
 .steps{counter-reset:s;display:grid;gap:12px}.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
 .steps div:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:800}
@@ -326,8 +326,70 @@ def _svg_plant() -> str:
     return o + "</svg>"
 
 
+
+_IC = {
+ "bot": '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9 19v2M15 19v2"/><circle cx="12" cy="3.5" r="1"/>',
+ "import": '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+ "agent": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/><path d="M16.5 4.5l1 1 2-2"/>',
+ "coins": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+ "bag": '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+ "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+ "tag": '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+ "headset": '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/>',
+ "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ "heart": '<path d="M12 20s-8-4.8-8-11a4.5 4.5 0 018-2.7A4.5 4.5 0 0120 9c0 6.2-8 11-8 11z"/>',
+ "chat": '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ "chart": '<path d="M4 20V4M4 20h16"/><rect x="7.5" y="12" width="3" height="5" rx=".5"/><rect x="12.5" y="8" width="3" height="9" rx=".5"/><rect x="17.5" y="5" width="2.5" height="12" rx=".5"/>',
+ "box": '<path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ "video": '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>',
+ "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 010 6.6M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/>',
+ "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ "gear": '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+ "file": '<path d="M6 3h8l5 5v13H6V3z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+ "pin": '<path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ "plug": '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0V8zM12 17v4"/>',
+ "spark": '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/>',
+ "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ "cake": '<path d="M4 20h16v-7a2 2 0 00-2-2H6a2 2 0 00-2 2v7z"/><path d="M4 16c2 1.5 3.5 1.5 4 0 .5 1.5 3.5 1.5 4 0 .5 1.5 3.5 1.5 4 0 .5 1.5 2 1.5 4 0M8 11V8M12 11V7M16 11V8M8 5.5v.5M12 4.5v.5M16 5.5v.5"/>',
+}
+_IC_RULES = [
+ ("calendar", ("gestor360",)), ("gear", ("core360",)), ("users", ("crm hub 360",)), ("bot", ("bots360hub",)),
+ ("bot", ("crea tus", "chatbot", "bots", "bot ")), ("import", ("trae los", "importa")), ("agent", ("agente", "asistente", "calificador", "buscador")),
+ ("coins", ("crédito", "recarga", "precio", "pago", "finanza", "factur", "comprobante")), ("cake", ("pastel", "torta", "panader")),
+ ("bag", ("pedido", "encargo", "compra", "orden")), ("calendar", ("reserva", "agenda", "cita", "turno", "calendario", "demo")),
+ ("tag", ("venta", "catálogo", "cotiz", "oferta", "promoc")), ("headset", ("atención", "soporte", "sac", "servicio al cliente")),
+ ("globe", ("experiencia en la región", "país", "canales", "todos los canales")), ("info", ("información", "preguntas", "faq")),
+ ("heart", ("posventa", "fideliz")), ("chat", ("mensaj", "whatsapp", "chat", "conversa")), ("chart", ("report", "analít", "métric", "tablero", "panel", "costos", "gerencial")),
+ ("box", ("inventario", "producto", "materia", "almac", "material")), ("video", ("reunion", "reunión", "video", "llamada")),
+ ("users", ("equipo", "usuario", "cliente", "crm", "nómina", "comisi", "fideli")), ("shield", ("calidad", "segur", "baja", "cumpl")),
+ ("gear", ("producción", "planta", "mantenim", "automat", "mrp", "flujo")), ("file", ("documento", "pdf", "propuesta", "brochure")),
+ ("pin", ("sede", "ubicación", "ubicacion", "campo")), ("plug", ("api", "integra")), ("clock", ("24", "hora", "horario", "tiempo")),
+]
+
+
+def _icon(title: str) -> str:
+    t = title.lower()
+    key = next((k for k, words in _IC_RULES if any(w in t for w in words)), "spark")
+    return (f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[key]}</svg>')
+
+
 def _cards(items: list[tuple[str, str, str]]) -> str:
-    return '<div class="grid">' + "".join(f'<div class="card"><div class="ic">{_h.escape(i)}</div><h3>{_h.escape(t)}</h3><p>{_h.escape(d)}</p></div>' for i, t, d in items) + "</div>"
+    return '<div class="grid">' + "".join(f'<div class="card"><div class="ic">{_icon(t)}</div><h3>{_h.escape(t)}</h3><p>{_h.escape(d)}</p></div>' for i, t, d in items) + "</div>"
+
+
+def _flow_fig() -> str:
+    """Diagrama del flujo de agenda: solo atributos (el generador de PDF ignora los estilos y clases dentro de un SVG)."""
+    def box(x, y, w, title, sub):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="50" rx="10" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>'
+                f'<text x="{x + 12}" y="{y + 21}" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">{_h.escape(title)}</text>'
+                f'<text x="{x + 12}" y="{y + 38}" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#475569">{_h.escape(sub)}</text>')
+    nodes = (box(10, 100, 120, "Bienvenida", "Saluda al cliente") + box(165, 100, 110, "Menú", "3 opciones") + box(320, 22, 150, "Agendar cita", "Pide nombre y celular")
+             + box(320, 100, 150, "Consultar o cancelar", "Pasa a un asesor") + box(320, 178, 150, "Hablar con asesor", "Pasa a una persona")
+             + box(505, 22, 125, "Día y hora", "Elige su horario") + box(650, 22, 100, "Confirmación", "Cierre amable"))
+    lines = '<path d="M130 125H165M275 115C298 115 298 47 320 47M275 125H320M275 135C298 135 298 203 320 203M470 47H505M630 47H650" fill="none" stroke="#6366f1" stroke-width="2"/>'
+    return ('<div class="fig"><svg viewBox="0 0 760 240" width="100%" height="auto" role="img" aria-label="Flujo del chatbot: bienvenida, menú, datos, confirmación y cierre">'
+            + lines + nodes + '</svg><div class="cap">Flujo «Reservas y agendas» de Bots360Hub (ejemplo).</div></div>')
 
 
 def default_pages(company: str, wa: str) -> list[dict]:
@@ -519,21 +581,29 @@ def default_pages(company: str, wa: str) -> list[dict]:
                       ("Q", "Calidad", "Planes de inspección, no conformidades, acciones correctivas y calificación de proveedores."),
                       ("A", "API e integraciones", "API externa con llaves y webhooks firmados, para conectarlo con tus otras plataformas.")])
             + '<h2 id="como">Se contrata por módulos</h2><p class="lead">Empiezas con la base, siempre incluida —datos maestros, materiales, clientes, proveedores, sedes y usuarios—, y sumas solo lo que necesitas: producción, automatización, calidad, mantenimiento, proyectos o costos. Y con <b>Crm Hub 360</b> conectas tu operación con la búsqueda y atención de clientes.</p>')
+    def _pcard(title, text, slug, label):
+        return (f'<div class="card"><div class="ic">{_icon(title)}</div><h3>{_h.escape(title)}</h3><p>{_h.escape(text)}</p>'
+                f'<p style="margin-top:10px"><a href="{slug}" style="color:#4338ca;font-weight:700;text-decoration:none">{_h.escape(label)} →</a></p></div>')
+    portafolio = ('<h2 id="como">Cuatro soluciones, una sola empresa</h2><p class="lead">Elige la que resuelve lo que hoy más te quita tiempo. Todas se explican en una página corta y se pueden ver en una demostración de 15 minutos.</p>'
+                  '<div class="grid">'
+                  + _pcard("Bots360Hub", "Chatbots de WhatsApp con IA que toman pedidos y encargos, reservan, agendan y atienden al cliente a toda hora.", "bots360hub", "Ver Bots360Hub")
+                  + _pcard("Crm Hub 360", "El CRM en español con IA: reúne los chats, correos y llamadas de tus clientes y busca clientes nuevos por ti.", "crm-hub-360", "Ver Crm Hub 360")
+                  + _pcard("Gestor360", "Agenda, inventario, nómina, cotizaciones y facturación electrónica para negocios de servicios y ventas con sedes.", "gestor360", "Ver Gestor360")
+                  + _pcard("Core360", "ERP para fabricar y distribuir: compras, inventarios, producción, calidad y facturación electrónica.", "core360", "Ver Core360")
+                  + '</div>'
+                  '<h2>¿Cuál es para mí?</h2>'
+                  + _cards([("1", "Tengo una pastelería, panadería o negocio de comida", "Bots360Hub toma los encargos y reservas por WhatsApp, y Gestor360 ordena inventario, agenda y facturación."),
+                            ("2", "Mis clientes están repartidos en chats y llamadas", "Crm Hub 360 los reúne en un solo lugar y le recuerda a tu equipo a quién dar seguimiento."),
+                            ("3", "Atiendo citas, turnos o varias sedes", "Gestor360 junta la agenda, los servicios, el inventario y la nómina de cada sede."),
+                            ("4", "Fabrico o distribuyo productos", "Core360 controla compras, inventario, producción y calidad de punta a punta.")])
+                  + '<p class="lead">¿No sabes cuál? Cuéntanos tu caso por WhatsApp o en una demostración de 15 minutos y te recomendamos uno.</p>')
     bots = ('<h2>Chatbots de WhatsApp con IA para atender, vender y agendar</h2><p class="lead">Bots360Hub es la plataforma de DigitalAlliance Hub para <b>crear chatbots y agentes virtuales</b> que atienden a tus clientes por WhatsApp a cualquier hora. Ya los usamos en <b>Perú y Colombia</b> para agendas, ventas, reservas, toma de pedidos y atención al cliente.</p>'
             + _cards([("B", "Crea tus bots", "Armas el bot de tu negocio dentro de la plataforma: qué dice, qué ofrece y cómo atiende, sin programar."),
                       ("T", "Trae los que ya tienes", "Si ya tienes bots, los puedes traer a la plataforma para manejarlos desde un solo lugar."),
                       ("A", "Un agente entrenado que reemplaza al humano", "Un agente de IA entrenado con tu negocio responde las consultas del día a día y pasa a una persona solo lo que lo necesita."),
                       ("R", "Créditos por recarga", "Recargas créditos (1 crédito equivale a un mensaje enviado), a mano o en automático cuando el saldo baja, y ves el historial de consumo.")])
             + '<h2 id="como">Así conversa un bot de agenda y reservas</h2><p class="lead">Un flujo real de la plataforma, con datos de ejemplo: saluda, ofrece tres opciones, toma los datos y confirma. Si el cliente pide hablar con alguien, lo pasa a un asesor.</p>'
-            + '<div class="fig"><svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Flujo del chatbot: bienvenida, menú, datos, confirmación y cierre"><style>.n{fill:#fff;stroke:#c7d2fe;stroke-width:1.5}.t{font:600 11px Arial;fill:#0f172a}.s{font:11px Arial;fill:#475569}.l{stroke:#6366f1;stroke-width:2;fill:none}</style>'
-            '<rect class="n" x="10" y="95" width="110" height="52" rx="10"/><text class="t" x="22" y="117">Bienvenida</text><text class="s" x="22" y="134">Saluda al cliente</text>'
-            '<rect class="n" x="160" y="95" width="120" height="52" rx="10"/><text class="t" x="172" y="117">Menú</text><text class="s" x="172" y="134">3 opciones</text>'
-            '<rect class="n" x="320" y="20" width="150" height="48" rx="10"/><text class="t" x="332" y="41">Nombre</text><text class="s" x="332" y="57">Pide los datos</text>'
-            '<rect class="n" x="320" y="100" width="150" height="48" rx="10"/><text class="t" x="332" y="121">Consultar / cancelar</text><text class="s" x="332" y="137">Pasa a un asesor</text>'
-            '<rect class="n" x="320" y="180" width="150" height="48" rx="10"/><text class="t" x="332" y="201">Hablar con asesor</text><text class="s" x="332" y="217">Pasa a una persona</text>'
-            '<rect class="n" x="505" y="20" width="125" height="48" rx="10"/><text class="t" x="517" y="41">Teléfono y fecha</text><text class="s" x="517" y="57">Día y hora</text>'
-            '<rect class="n" x="650" y="20" width="105" height="48" rx="10"/><text class="t" x="660" y="41">Confirmación</text><text class="s" x="660" y="57">Cierre amable</text>'
-            '<path class="l" d="M120 121H160M280 110C300 110 300 44 320 44M280 121H320M280 132C300 132 300 204 320 204M470 44H505M630 44H650"/></svg><div class="cap">Flujo «Reservas y agendas» de Bots360Hub (ejemplo).</div></div>'
+            + _flow_fig()
             + '<h2>Lo que tu bot puede hacer por ti</h2>'
             + _cards([("P", "Toma de pedidos", "El cliente elige, confirma y te llega el pedido completo, sin que nadie conteste chat por chat."),
                       ("R", "Reservas", "Reserva mesas, espacios o encargos con fecha y hora, con confirmación al instante."),
@@ -554,6 +624,9 @@ def default_pages(company: str, wa: str) -> list[dict]:
                       ("3", "Catálogo y precios", "Muestra tus productos con foto y responde lo de siempre sin que tengas que escribirlo cada vez."),
                       ("4", "Fechas pico sin caos", "En San Valentín, Día de la Madre o diciembre atiende a todos a la vez, sin perder pedidos.")]))
     return [
+        {"slug": "portafolio", "title": "Portafolio DigitalAlliance Hub: chatbots, CRM, gestión y ERP", "product": "crm_hub_360", "kind": "portafolio",
+         "summary": "Resumen de los cuatro productos (Bots360Hub, Crm Hub 360, Gestor360 y Core360) con una guía para elegir. Úsalo cuando el prospecto pueda necesitar más de uno.",
+         "html": _shell(company, "Portafolio", "Soluciones para tu negocio", "Chatbots, CRM, gestión y ERP, <u>según lo que necesites</u>", "Cuatro soluciones de DigitalAlliance Hub para atender mejor, vender más y tener tu operación bajo control.", portafolio, wa, "Conversemos de tu negocio", "Agenda una demostración de 15 minutos por videollamada, sin compromiso.")},
         {"slug": "bots360hub", "title": "Bots360Hub: chatbots de WhatsApp con IA para tu negocio", "product": "bots360hub", "kind": "presentación",
          "summary": "Plataforma para crear chatbots y agentes virtuales de WhatsApp: pedidos, reservas, agenda, ventas y atención, con pago por recarga. Ideal para pastelerías y panaderías.",
          "html": _shell(company, "Bots360Hub", "Chatbots de WhatsApp con IA", "Un bot que <u>atiende, vende y agenda</u> por WhatsApp, a toda hora", "Crea tus bots o trae los tuyos, entrénalos con tu negocio y paga solo por recarga. Pedidos, reservas, agenda y atención al cliente.", bots, wa, "Conoce Bots360Hub", "Agenda una demostración de 15 minutos por videollamada, sin compromiso.")},
@@ -654,7 +727,7 @@ body{background:#fff!important;font-size:10.5pt}.wrap{max-width:none!important;p
 .hero{border-radius:14px;padding:9mm 9mm;margin:0 0 6mm;-webkit-print-color-adjust:exact}.hero:after,.btn,header.top{display:none!important}
 h1{font-size:22pt}h2{font-size:15pt;margin:7mm 0 2mm;break-after:avoid}.lead{margin:0 0 4mm;max-width:none}
 .grid{grid-template-columns:repeat(2,1fr)!important;gap:3mm!important}.card{padding:3.5mm;border-radius:3mm;break-inside:avoid}.card h3{font-size:11pt;margin:2mm 0 1mm}.card p{font-size:9.5pt}
-.ic{width:8mm;height:8mm;border-radius:2mm}
+.ic{width:8mm;height:8mm;border-radius:2mm}.ic svg{width:5mm;height:5mm}
 .fig{break-inside:avoid;border-radius:3mm;padding:2.5mm;margin:3mm 0}.fig img{max-width:120mm!important}.fig svg{max-height:75mm}.fig img.wide{max-width:100%!important;width:100%}.phones{margin:3mm 0 1mm}.phones img{width:30%!important;max-width:none!important;margin:0 1%;border-radius:3mm}
 .steps div{break-inside:avoid;padding:3mm 4mm 3mm 13mm;border-radius:3mm}.steps div:before{left:3mm;top:2.5mm;width:7mm;height:7mm}
 .cta{break-inside:avoid;border-radius:4mm;padding:7mm;margin:7mm 0 3mm}.cta .btn{display:none}footer{padding:2mm 0}
@@ -675,7 +748,7 @@ header.top,.btn,.hero:after,footer,.cta{display:none!important}
 .hero{break-after:page;padding:150px 70px!important;margin:0!important;border-radius:0!important;-webkit-print-color-adjust:exact}.hero h1{font-size:50px}.hero p{font-size:24px}
 h2{break-before:page;font-size:34px;margin:0 0 12px}.lead{font-size:20px;margin:0 0 12px;max-width:none}
 .grid{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}.card{padding:12px 14px;break-inside:avoid}.card h3{font-size:18px;margin:6px 0 3px}.card p{font-size:14.5px;line-height:1.4}
-.ic{width:30px;height:30px}
+.ic{width:30px;height:30px}.ic svg{width:17px;height:17px}
 .fig{break-inside:avoid;padding:8px;margin:8px 0}.fig img,.fig img.wide{max-height:430px;width:auto!important;max-width:100%!important;margin:0 auto}.fig svg{max-height:430px;width:100%}.cap{font-size:13px}
 .phones img{width:24%!important;max-width:none!important}
 .steps div{break-inside:avoid}
@@ -711,6 +784,6 @@ def slides_pdf(tenant: str, slug: str) -> tuple[bytes | None, list[str]]:
 def seed_defaults(tenant: str, company: str, wa: str) -> int:
     n = 0
     for p in default_pages(company, wa):
-        pdf = make_pdf(pdf_html(nb(p["html"], company))) if p["slug"] in ("crm-hub-360", "gestor360", "listo360", "core360", "bots360hub") else None
+        pdf = make_pdf(pdf_html(nb(p["html"], company))) if p["slug"] in ("crm-hub-360", "gestor360", "listo360", "core360", "bots360hub", "portafolio") else None
         upsert(tenant, p["slug"], p["title"], p["product"], p["kind"], p["summary"], nb(p["html"], company), pdf=pdf); n += 1
     return n
