@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.47] - 2026-11-30
+
+### Corregido
+- En la presentación de Bots360Hub, los rótulos del diagrama del flujo ya caben dentro de sus cajas.
+
 ## [1.27.46] - 2026-11-30
 
 ### Cambiado

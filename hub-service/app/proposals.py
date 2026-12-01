@@ -525,15 +525,15 @@ def default_pages(company: str, wa: str) -> list[dict]:
                       ("A", "Un agente entrenado que reemplaza al humano", "Un agente de IA entrenado con tu negocio responde las consultas del día a día y pasa a una persona solo lo que lo necesita."),
                       ("R", "Créditos por recarga", "Recargas créditos (1 crédito equivale a un mensaje enviado), a mano o en automático cuando el saldo baja, y ves el historial de consumo.")])
             + '<h2 id="como">Así conversa un bot de agenda y reservas</h2><p class="lead">Un flujo real de la plataforma, con datos de ejemplo: saluda, ofrece tres opciones, toma los datos y confirma. Si el cliente pide hablar con alguien, lo pasa a un asesor.</p>'
-            + '<div class="fig"><svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Flujo del chatbot: bienvenida, menú, datos, confirmación y cierre"><style>.n{fill:#fff;stroke:#c7d2fe;stroke-width:1.5}.t{font:600 12px Arial;fill:#0f172a}.s{font:11px Arial;fill:#475569}.l{stroke:#6366f1;stroke-width:2;fill:none}</style>'
+            + '<div class="fig"><svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Flujo del chatbot: bienvenida, menú, datos, confirmación y cierre"><style>.n{fill:#fff;stroke:#c7d2fe;stroke-width:1.5}.t{font:600 11px Arial;fill:#0f172a}.s{font:11px Arial;fill:#475569}.l{stroke:#6366f1;stroke-width:2;fill:none}</style>'
             '<rect class="n" x="10" y="95" width="110" height="52" rx="10"/><text class="t" x="22" y="117">Bienvenida</text><text class="s" x="22" y="134">Saluda al cliente</text>'
             '<rect class="n" x="160" y="95" width="120" height="52" rx="10"/><text class="t" x="172" y="117">Menú</text><text class="s" x="172" y="134">3 opciones</text>'
-            '<rect class="n" x="330" y="20" width="120" height="48" rx="10"/><text class="t" x="342" y="41">Nombre</text><text class="s" x="342" y="57">Pide los datos</text>'
-            '<rect class="n" x="330" y="100" width="120" height="48" rx="10"/><text class="t" x="342" y="121">Consultar / cancelar</text><text class="s" x="342" y="137">Pasa a un asesor</text>'
-            '<rect class="n" x="330" y="180" width="120" height="48" rx="10"/><text class="t" x="342" y="201">Hablar con asesor</text><text class="s" x="342" y="217">Pasa a una persona</text>'
-            '<rect class="n" x="490" y="20" width="110" height="48" rx="10"/><text class="t" x="502" y="41">Teléfono y fecha</text><text class="s" x="502" y="57">Día y hora</text>'
-            '<rect class="n" x="640" y="20" width="110" height="48" rx="10"/><text class="t" x="652" y="41">Confirmación</text><text class="s" x="652" y="57">Cierre amable</text>'
-            '<path class="l" d="M120 121H160M280 110C305 110 305 44 330 44M280 121H330M280 132C305 132 305 204 330 204M450 44H490M600 44H640"/></svg><div class="cap">Flujo «Reservas y agendas» de Bots360Hub (ejemplo).</div></div>'
+            '<rect class="n" x="320" y="20" width="150" height="48" rx="10"/><text class="t" x="332" y="41">Nombre</text><text class="s" x="332" y="57">Pide los datos</text>'
+            '<rect class="n" x="320" y="100" width="150" height="48" rx="10"/><text class="t" x="332" y="121">Consultar / cancelar</text><text class="s" x="332" y="137">Pasa a un asesor</text>'
+            '<rect class="n" x="320" y="180" width="150" height="48" rx="10"/><text class="t" x="332" y="201">Hablar con asesor</text><text class="s" x="332" y="217">Pasa a una persona</text>'
+            '<rect class="n" x="505" y="20" width="125" height="48" rx="10"/><text class="t" x="517" y="41">Teléfono y fecha</text><text class="s" x="517" y="57">Día y hora</text>'
+            '<rect class="n" x="650" y="20" width="105" height="48" rx="10"/><text class="t" x="660" y="41">Confirmación</text><text class="s" x="660" y="57">Cierre amable</text>'
+            '<path class="l" d="M120 121H160M280 110C300 110 300 44 320 44M280 121H320M280 132C300 132 300 204 320 204M470 44H505M630 44H650"/></svg><div class="cap">Flujo «Reservas y agendas» de Bots360Hub (ejemplo).</div></div>'
             + '<h2>Lo que tu bot puede hacer por ti</h2>'
             + _cards([("P", "Toma de pedidos", "El cliente elige, confirma y te llega el pedido completo, sin que nadie conteste chat por chat."),
                       ("R", "Reservas", "Reserva mesas, espacios o encargos con fecha y hora, con confirmación al instante."),
