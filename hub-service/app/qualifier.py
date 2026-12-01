@@ -15,6 +15,7 @@ DEFAULT_RULES = (
     "- Contactabilidad: correo de negocio en dominio propio (info@, ventas@, comercial@ o una persona) es un buen contacto; solo teléfono no se puede trabajar por correo.\n"
     "- Producto: Crm Hub 360 es el producto principal y el que más se impulsa: es el motor que ordena las ventas y busca clientes, y encaja con casi cualquier empresa que venda o atienda clientes. "
     "Elígelo SIEMPRE por defecto. Cambia a Gestor360 solo si el negocio es claramente de servicios o ventas con sedes (vehículos, salud y belleza, panaderías, ferreterías) Y el dolor es la operación de citas/nómina/inventario/productos; "
+    "a Bots360Hub si es una pastelería, panadería o negocio de comida con pedidos, encargos o reservas por WhatsApp, o cualquier negocio cuyo dolor principal es contestar chats, tomar pedidos, reservar o agendar (en ese caso Bots360Hub es el producto y el ángulo habla de pedidos y reservas por chatbot, sin mencionar CRM); "
     "a Core360 solo si fabrica o distribuye y el dolor es inventarios, producción o compras. En el ángulo menciona primero Crm Hub 360 aunque el producto elegido sea otro.\n"
     "- Descarta (grado D): competidores directos (otros CRM), entidades públicas, personas naturales y contactos sin relación con ventas o atención.\n"
     "- Prefiere a quien decide (gerencia, dirección comercial, dueño). Si el contacto es solo atención al cliente, baja un grado.\n"
@@ -22,12 +23,12 @@ DEFAULT_RULES = (
     "C = encaje dudoso, o solo teléfono, o contacto poco útil. D = no trabajar. Sé justo: un negocio que vende o atiende clientes con correo de negocio publicado es al menos B.")
 SCHEMA = {"type": "object", "properties": {
     "grade": {"type": "string", "enum": ["A", "B", "C", "D"]},
-    "product": {"type": "string", "enum": ["crm_hub_360", "gestor360", "core360"], "description": "el producto que mejor encaja"},
+    "product": {"type": "string", "enum": ["crm_hub_360", "gestor360", "core360", "bots360hub"], "description": "el producto que mejor encaja"},
     "angle": {"type": "string", "description": "en una frase, el ángulo para el primer correo (específico del sector, sin inventar datos)"},
     "why": {"type": "string", "description": "por qué ese grado, en una frase"},
     "flags": {"type": "array", "items": {"type": "string"}, "description": "alertas: competidor, entidad pública, solo teléfono, contacto genérico…"}},
     "required": ["grade", "product", "angle", "why"]}
-PRODUCT_NAMES = {"crm_hub_360": "Crm Hub 360", "gestor360": "Gestor360", "core360": "Core360"}
+PRODUCT_NAMES = {"crm_hub_360": "Crm Hub 360", "gestor360": "Gestor360", "core360": "Core360", "bots360hub": "Bots360Hub"}
 
 
 def config(tenant: dict) -> dict:

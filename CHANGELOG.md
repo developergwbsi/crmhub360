@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.45] - 2026-11-30
+
+### Añadido
+- Nuevo producto **Bots360Hub** (chatbots y agentes virtuales de WhatsApp) en el catálogo, con su presentación y brochure PDF, y nueva línea de prospección: **pastelerías y panaderías** (pedidos, encargos y reservas por chatbot). El calificador lo elige para ese tipo de negocio y el ángulo habla de pedidos y reservas.
+
 ## [1.27.44] - 2026-11-19
 
 ### Cambiado

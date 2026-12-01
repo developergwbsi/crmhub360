@@ -36,6 +36,11 @@ DEFAULTS = [
      "for_whom": "Empresas que fabrican o distribuyen y sufren con inventarios, producción o compras.",
      "benefits": "Toda la cadena de abastecimiento bajo control, de la compra de materia prima a la factura, con la planta conectada.",
      "avoid": "Negocios que no fabrican ni distribuyen."},
+    {"slug": "bots360hub", "name": "Bots360Hub", "main": False, "sort": 40,
+     "summary": "Plataforma para crear chatbots y agentes virtuales de WhatsApp con IA: toma de pedidos, reservas, agenda, ventas y atención al cliente. Se pueden crear bots o traer los que ya se tienen, el agente entrenado reemplaza al humano en lo repetitivo y se paga por recarga. Con experiencia en Perú y Colombia.",
+     "for_whom": "Pastelerías, panaderías y negocios de comida con encargos y reservas por WhatsApp; también negocios que viven contestando chats, tomando pedidos o agendando citas.",
+     "benefits": "Atiende 24 horas, toma pedidos y reservas sin contestar chat por chat, escala a una persona solo cuando hace falta y se paga por consumo mediante recarga.",
+     "avoid": "Empresas que no usan WhatsApp con sus clientes, entidades públicas y competidores (otras plataformas de chatbots)."},
 ]
 
 

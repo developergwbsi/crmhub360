@@ -519,7 +519,27 @@ def default_pages(company: str, wa: str) -> list[dict]:
                       ("Q", "Calidad", "Planes de inspección, no conformidades, acciones correctivas y calificación de proveedores."),
                       ("A", "API e integraciones", "API externa con llaves y webhooks firmados, para conectarlo con tus otras plataformas.")])
             + '<h2 id="como">Se contrata por módulos</h2><p class="lead">Empiezas con la base, siempre incluida —datos maestros, materiales, clientes, proveedores, sedes y usuarios—, y sumas solo lo que necesitas: producción, automatización, calidad, mantenimiento, proyectos o costos. Y con <b>Crm Hub 360</b> conectas tu operación con la búsqueda y atención de clientes.</p>')
+    bots = ('<h2>Chatbots de WhatsApp con IA para atender, vender y agendar</h2><p class="lead">Bots360Hub es la plataforma de DigitalAlliance Hub para <b>crear chatbots y agentes virtuales</b> que atienden a tus clientes por WhatsApp a cualquier hora. Ya los usamos en <b>Perú y Colombia</b> para agendas, ventas, reservas, toma de pedidos y atención al cliente.</p>'
+            + _cards([("B", "Crea tus bots", "Armas el bot de tu negocio dentro de la plataforma: qué dice, qué ofrece y cómo atiende, sin programar."),
+                      ("T", "Trae los que ya tienes", "Si ya tienes bots, los puedes traer a la plataforma para manejarlos desde un solo lugar."),
+                      ("A", "Un agente entrenado que reemplaza al humano", "Un agente de IA entrenado con tu negocio responde las consultas del día a día y pasa a una persona solo lo que lo necesita."),
+                      ("R", "Pagas por recarga", "Recargas saldo y lo usas según el consumo de tus bots: sin mensualidades que pagar cuando no los usas.")])
+            + '<h2 id="como">Lo que tu bot puede hacer por ti</h2>'
+            + _cards([("P", "Toma de pedidos", "El cliente elige, confirma y te llega el pedido completo, sin que nadie conteste chat por chat."),
+                      ("R", "Reservas", "Reserva mesas, espacios o encargos con fecha y hora, con confirmación al instante."),
+                      ("G", "Agenda", "Citas y turnos con horarios libres y recordatorios para que menos clientes falten."),
+                      ("V", "Ventas", "Muestra tu catálogo, responde dudas y acompaña al cliente hasta el cierre."),
+                      ("S", "Atención al cliente", "Responde preguntas frecuentes, horarios y ubicación las 24 horas, y escala a una persona cuando hace falta."),
+                      ("E", "Experiencia en la región", "Lo hemos implementado en Perú y Colombia, adaptado a la forma de comprar de cada país.")])
+            + '<h2>Ideal para pastelerías y panaderías</h2><p class="lead">Las tortas por encargo, los pedidos para fechas especiales y las preguntas de «¿tienen disponible…?» llegan todos por WhatsApp. Un bot toma el encargo (sabor, tamaño, fecha, dedicatoria y entrega), confirma la reserva y deja tu equipo libre para hornear y decorar.</p>'
+            + _cards([("1", "Encargos de tortas", "Sabor, tamaño, fecha de entrega y mensaje, todo en una conversación guiada."),
+                      ("2", "Reservas y recogida", "Tu cliente reserva el día y la hora para recoger, o pide domicilio."),
+                      ("3", "Catálogo y precios", "Muestra tus productos con foto y responde lo de siempre sin que tengas que escribirlo cada vez."),
+                      ("4", "Fechas pico sin caos", "En San Valentín, Día de la Madre o diciembre atiende a todos a la vez, sin perder pedidos.")]))
     return [
+        {"slug": "bots360hub", "title": "Bots360Hub: chatbots de WhatsApp con IA para tu negocio", "product": "bots360hub", "kind": "presentación",
+         "summary": "Plataforma para crear chatbots y agentes virtuales de WhatsApp: pedidos, reservas, agenda, ventas y atención, con pago por recarga. Ideal para pastelerías y panaderías.",
+         "html": _shell(company, "Bots360Hub", "Chatbots de WhatsApp con IA", "Un bot que <u>atiende, vende y agenda</u> por WhatsApp, a toda hora", "Crea tus bots o trae los tuyos, entrénalos con tu negocio y paga solo por recarga. Pedidos, reservas, agenda y atención al cliente.", bots, wa, "Conoce Bots360Hub", "Agenda una demostración de 15 minutos por videollamada, sin compromiso.")},
         {"slug": "crm-hub-360", "title": "Crm Hub 360: tu CRM con IA que busca y atiende clientes", "product": "crm_hub_360", "kind": "presentación",
          "summary": "Presentación del CRM con comercial virtual y motor que busca clientes (producto principal).",
          "html": _shell(company, "Crm Hub 360", "El motor más inteligente del portafolio", "Tu CRM con IA que <u>busca</u>, atiende y agenda clientes", "Automatiza el control de tus ventas y la búsqueda de nuevos clientes. Tu equipo entra cuando ya hay una demo agendada.", crm, wa, "Mira cómo se vería en tu negocio", "Agenda una demostración de 15 minutos por videollamada, sin compromiso.")},
@@ -674,6 +694,6 @@ def slides_pdf(tenant: str, slug: str) -> tuple[bytes | None, list[str]]:
 def seed_defaults(tenant: str, company: str, wa: str) -> int:
     n = 0
     for p in default_pages(company, wa):
-        pdf = make_pdf(pdf_html(nb(p["html"], company))) if p["slug"] in ("crm-hub-360", "gestor360", "listo360", "core360") else None
+        pdf = make_pdf(pdf_html(nb(p["html"], company))) if p["slug"] in ("crm-hub-360", "gestor360", "listo360", "core360", "bots360hub") else None
         upsert(tenant, p["slug"], p["title"], p["product"], p["kind"], p["summary"], nb(p["html"], company), pdf=pdf); n += 1
     return n
