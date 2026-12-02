@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.55] - 2026-12-02
+
+### Corregido
+- Panel gerencial: los iconos de las tarjetas de arriba quedan centrados (vertical y horizontalmente) en su recuadro y con el color de cada tarjeta; el recuadro no los centraba porque otra regla le cambiaba el tipo de caja.
+
 ## [1.27.54] - 2026-12-02
 
 ### Corregido
