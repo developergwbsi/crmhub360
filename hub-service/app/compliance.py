@@ -222,7 +222,7 @@ def unsub_footer(company: str, url: str) -> str:
 def mail_quota_take(tenant: str, sender: str, limit: int) -> bool:
     """Cuenta un correo proactivo de hoy para ese remitente; False si ya llegó al tope diario."""
     with db.pool.connection() as c:
-        row = c.execute("INSERT INTO mail_quota (tenant, day, sender, n) VALUES (%s, current_date, %s, 1) ON CONFLICT (tenant, day, sender) DO UPDATE SET n = mail_quota.n + 1 "
+        row = c.execute("INSERT INTO mail_quota (tenant, day, sender, n) VALUES (%s, (now() AT TIME ZONE 'America/Bogota')::date, %s, 1) ON CONFLICT (tenant, day, sender) DO UPDATE SET n = mail_quota.n + 1 "
                         "WHERE mail_quota.n < %s RETURNING n", (tenant, sender.lower(), limit)).fetchone()
     return bool(row)
 

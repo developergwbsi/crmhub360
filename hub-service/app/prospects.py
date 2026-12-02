@@ -216,7 +216,7 @@ def listing(slug: str, status: str = "", batch: str = "", q: str = "", limit: in
         rows = c.execute(f"SELECT * FROM prospects WHERE {' AND '.join(where)} ORDER BY score DESC NULLS LAST, id DESC LIMIT %s", (*args, limit)).fetchall()
         counts = {r["status"]: r["n"] for r in c.execute("SELECT status, count(*) n FROM prospects WHERE tenant=%s GROUP BY status", (slug,)).fetchall()}
         batches = [r["batch"] for r in c.execute("SELECT batch FROM prospects WHERE tenant=%s GROUP BY batch ORDER BY max(id) DESC LIMIT 30", (slug,)).fetchall()]
-        today = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND updated_at::date = current_date", (slug,)).fetchone()["n"]
+        today = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND (updated_at AT TIME ZONE 'America/Bogota')::date = (now() AT TIME ZONE 'America/Bogota')::date", (slug,)).fetchone()["n"]
         ids = [r["id"] for r in rows]
         last = {r["prospect_id"]: r for r in c.execute("SELECT DISTINCT ON (prospect_id) prospect_id, user_name, at FROM prospect_changes WHERE tenant=%s AND prospect_id = ANY(%s) ORDER BY prospect_id, at DESC", (slug, ids)).fetchall()} if ids else {}
     items = [_row_to_dict(r) for r in rows]
@@ -267,7 +267,7 @@ async def promote(tenant: dict, ids: list[int] | None = None, limit: int | None 
     from . import agent
     cfg, slug = icp(tenant), tenant["slug"]
     with db.pool.connection() as c:
-        done = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND updated_at::date = current_date", (slug,)).fetchone()["n"]
+        done = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND (updated_at AT TIME ZONE 'America/Bogota')::date = (now() AT TIME ZONE 'America/Bogota')::date", (slug,)).fetchone()["n"]
         room = max(0, cfg["daily_limit"] - done)
         if ids:
             rows = c.execute("SELECT * FROM prospects WHERE tenant=%s AND status='ready' AND id = ANY(%s) ORDER BY score DESC NULLS LAST LIMIT %s", (slug, ids, room)).fetchall()

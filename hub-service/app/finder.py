@@ -209,7 +209,7 @@ async def run(tenant: dict, limit: int | None = None) -> dict:
         raise PermissionError("El buscador no está activo en la licencia de esta empresa.")
     n = max(1, min(limit or cfg["daily_limit"], cfg["daily_limit"]))
     with db.pool.connection() as c:
-        today = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND origin='finder' AND created_at::date = current_date", (slug,)).fetchone()["n"]
+        today = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND origin='finder' AND (created_at AT TIME ZONE 'America/Bogota')::date = (now() AT TIME ZONE 'America/Bogota')::date", (slug,)).fetchone()["n"]
         known = [r["company"] for r in c.execute("SELECT DISTINCT company FROM prospects WHERE tenant=%s AND company <> '' ORDER BY company LIMIT 200", (slug,)).fetchall()]
     room = max(0, cfg["daily_limit"] - today)
     if room == 0:

@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.50] - 2026-12-01
+
+### Corregido
+- Los contadores «de hoy» del buscador, el calificador y el paso a leads, y el tope diario de correos, usaban la fecha en UTC: a las 7 p. m. de Colombia se reiniciaban y el panel mostraba 0 con leads ya ingresados esa tarde. Ahora el día se cuenta en hora de Bogotá.
+
 ## [1.27.49] - 2026-12-01
 
 ### Añadido

@@ -45,7 +45,7 @@ def collect(tenant: dict, hours: int = 24) -> dict:
         rd = q("SELECT coalesce(enrichment->'qualifier'->>'grade','-') g, (email<>'') has_mail, count(*) n FROM prospects WHERE tenant=%s AND status='ready' GROUP BY 1,2")
         out["ready_ab"] = sum(r["n"] for r in rd if r["g"] in ("A", "B") and r["has_mail"])
         out["ready_other"] = sum(r["n"] for r in rd) - out["ready_ab"]
-        out["quota_used"] = (c.execute("SELECT coalesce(sum(n),0) n FROM mail_quota WHERE tenant=%s AND day = current_date", (slug,)).fetchone()["n"])
+        out["quota_used"] = (c.execute("SELECT coalesce(sum(n),0) n FROM mail_quota WHERE tenant=%s AND day = (now() AT TIME ZONE 'America/Bogota')::date", (slug,)).fetchone()["n"])
         out["pending"] = [{"lead": p.get("lead_name") or p["lead_id"]} for p in agent.pending_proposals(slug)]
         out["followups"] = [{"lead": r["lead_name"] or "", "at": loc(r["next_at"])} for r in q(
             "SELECT (SELECT lead_name FROM agent_events e WHERE e.tenant=l.tenant AND e.lead_id=l.lead_id AND lead_name<>'' ORDER BY id DESC LIMIT 1) lead_name, next_at FROM agent_leads l "

@@ -77,7 +77,7 @@ async def run(tenant: dict, limit: int = 30) -> dict:
     res = await asyncio.gather(*(one(r) for r in rows))
     order = "ABC"
     with db.pool.connection() as c:
-        done = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND updated_at::date = current_date AND origin='finder'", (slug,)).fetchone()["n"]
+        done = c.execute("SELECT count(*) n FROM prospects WHERE tenant=%s AND status='imported' AND (updated_at AT TIME ZONE 'America/Bogota')::date = (now() AT TIME ZONE 'America/Bogota')::date AND origin='finder'", (slug,)).fetchone()["n"]
         ready = [dict(r) for r in c.execute("SELECT id, enrichment FROM prospects WHERE tenant=%s AND status='ready' AND enrichment ? 'qualifier' AND (email <> '') ORDER BY score DESC NULLS LAST, id", (slug,)).fetchall()]
     ok = [r["id"] for r in ready if (r["enrichment"]["qualifier"]["grade"] in order and order.index(r["enrichment"]["qualifier"]["grade"]) <= order.index(cfg["min_grade"]))]
     room = max(0, cfg["daily_pass"] - done)
