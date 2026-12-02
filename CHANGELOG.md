@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.56] - 2026-12-02
+
+### Corregido
+- Inicio («Mi día»): el contenido de cada tarjeta ya no se sale de su espacio. La lista se salía por abajo y tapaba la separación con la tarjeta siguiente; ahora cada tarjeta recorta su contenido y lo desplaza con barra interna.
+
 ## [1.27.55] - 2026-12-02
 
 ### Corregido
