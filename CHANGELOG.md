@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.51] - 2026-12-01
+
+### Añadido
+- Panel gerencial: tarjeta «Leads por categoría de cliente» (sector con el que se captó cada lead: pastelería, muebles, autopartes…), que respeta el periodo elegido (7 días, 30 días, 90 días, 12 meses) y abre la lista de esos leads al hacer clic.
+
+### Corregido
+- Panel gerencial: «nuevos hoy» y las barras por día se contaban en UTC y marcaban 0 después de las 7 p. m. de Colombia; ahora usan la zona horaria del usuario o de la empresa.
+
 ## [1.27.50] - 2026-12-01
 
 ### Corregido

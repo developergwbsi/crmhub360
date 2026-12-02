@@ -37,6 +37,13 @@
     </div>
   </div>
 
+  <div class="ch-cols" style="grid-template-columns:1fr">
+    <div class="ch-box"><h5>Leads por categoría de cliente</h5>
+      {{#if hasCategorias}}{{#each categorias}}<div class="ch-bar ch-link" data-seg="{{seg}}" data-title="{{name}}" title="Ver estos leads"><span class="ch-bar-name">{{name}}</span><span class="ch-bar-track"><i style="width:{{w}}%;background:{{color}}"></i></span><b>{{value}}</b></div>{{/each}}{{else}}<div class="ch-muted">Aún no hay leads en el periodo.</div>{{/if}}
+      <div class="ch-muted ch-small" style="margin-top:6px">Según el periodo elegido arriba (7 días, 30 días…).</div>
+    </div>
+  </div>
+
   <div class="ch-cols">
     <div class="ch-box"><h5>{{#if multi}}Rendimiento por asesor{{else}}Mi rendimiento{{/if}}</h5>
       {{#if hasAsesores}}

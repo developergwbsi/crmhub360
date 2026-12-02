@@ -337,11 +337,19 @@ class CrmHub
         };
         $now = time();
         $from = gmdate('Y-m-d H:i:s', $now - $days * 86400);
-        $today = gmdate('Y-m-d 00:00:00');
+        // «hoy» y las barras por día se cuentan en la zona horaria del usuario (o de la empresa), no en UTC
+        try {
+            $tz = new \DateTimeZone((string) ($this->user->get('timeZone') ?: $this->config->get('timeZone') ?: 'America/Bogota'));
+        } catch (\Throwable $e) {
+            $tz = new \DateTimeZone('America/Bogota');
+        }
+        $utc = new \DateTimeZone('UTC');
+        $localDay = fn (int $ts) => (new \DateTime('@' . $ts))->setTimezone($tz)->format('Y-m-d');
+        $today = (new \DateTime('today', $tz))->setTimezone($utc)->format('Y-m-d H:i:s');
 
         $builder = $this->selectBuilderFactory->create()->from('Lead')->withAccessControlFilter()->buildQueryBuilder();
         $builder->select(['id', 'status', 'source', 'assignedUserId', 'createdAt', 'totalDebt', 'overdueDebt',
-                          'qualificationStatus', 'suggestedService', 'campaignId', 'isSimulation', 'isThread'])->limit(0, 30000);
+                          'qualificationStatus', 'suggestedService', 'campaignId', 'isSimulation', 'isThread', 'description'])->limit(0, 30000);
         $leads = iterator_to_array($this->em->getRDBRepository('Lead')->clone($builder->build())->find(), false);
 
         $names = [];
@@ -360,11 +368,11 @@ class CrmHub
         $k = ['leads' => 0, 'nuevosHoy' => 0, 'sinAsesor' => 0, 'conVirtual' => 0, 'evaluados' => 0, 'califican' => 0, 'cierres' => 0,
               'deudaTotal' => 0, 'deudaMora' => 0, 'abiertos' => 0];
         $estado = array_fill_keys($stages, 0);
-        $servicio = $origen = $campana = $asesor = [];
+        $servicio = $origen = $campana = $asesor = $categoria = [];
         $bucket = max(1, (int) ceil($days / 30));
         $trend = [];
         for ($i = (int) ceil($days / $bucket) - 1; $i >= 0; $i--) {
-            $trend[gmdate('Y-m-d', $now - $i * $bucket * 86400)] = 0;
+            $trend[$localDay($now - $i * $bucket * 86400)] = 0;
         }
         $trendKeys = array_keys($trend);
         // leads que hoy gestiona un comercial virtual: sin asesor humano, pero no «sin atender»
@@ -429,6 +437,11 @@ class CrmHub
             if ($won) {
                 $push('cierres', $l);
             }
+            // categoría de cliente: el sector con el que se captó (línea «Sector: …» de la descripción del lead)
+            $cat = preg_match('/^Sector:\s*(.+)$/mu', (string) $l->get('description'), $mm) ? mb_strtolower(trim($mm[1])) : '';
+            $cat = $cat !== '' ? mb_strtoupper(mb_substr($cat, 0, 1)) . mb_substr($cat, 1) : 'Sin categoría';
+            $categoria[$cat] = ($categoria[$cat] ?? 0) + 1;
+            $push('categoria:' . $cat, $l);
             $src = (string) ($l->get('source') ?: 'Sin origen');
             $origen[$src] = ($origen[$src] ?? 0) + 1;
             $push('origen:' . $src, $l);
@@ -443,7 +456,7 @@ class CrmHub
             $asesor[$an]['leads']++;
             $asesor[$an]['califican'] += $q === 'Califica' ? 1 : 0;
             $asesor[$an]['cierres'] += $won ? 1 : 0;
-            $day = substr($created, 0, 10);
+            $day = $localDay((int) strtotime($created . ' UTC'));
             for ($i = count($trendKeys) - 1; $i >= 0; $i--) {
                 if ($day >= $trendKeys[$i]) {
                     $trend[$trendKeys[$i]]++;
@@ -463,7 +476,7 @@ class CrmHub
             'days' => $days,
             'kpi' => $k + ['tasaCalificacion' => $pct($k['califican'], $k['evaluados']), 'tasaCierre' => $pct($k['cierres'], $k['leads'])],
             'estado' => array_map(fn ($n, $v) => ['name' => $n, 'value' => $v], array_keys($estado), array_values($estado)),
-            'servicio' => $rank($servicio), 'origen' => $rank($origen), 'campanas' => $rank($campana, 6),
+            'servicio' => $rank($servicio), 'origen' => $rank($origen), 'categorias' => $rank($categoria, 10), 'campanas' => $rank($campana, 6),
             'asesores' => array_slice($asesor, 0, 8),
             'tendencia' => array_map(fn ($d, $v) => ['day' => $d, 'value' => $v], array_keys($trend), array_values($trend)),
             'bucketDays' => $bucket,

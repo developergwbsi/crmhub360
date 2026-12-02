@@ -80,6 +80,7 @@ define('custom:views/dashlets/crmhub-panel', ['views/dashlets/abstract/base', 'c
                 loading: false, error: false, periods, kpis,
                 estado: bars(m.estado, r => STATUS_COLORS[r.name] || '#94a3b8').map(r => ({...r, seg: 'estado:' + r.name})),
                 servicio: bars(m.servicio, (r, i) => PALETTE[i % PALETTE.length]).map(r => ({...r, seg: 'servicio:' + r.name})),
+                categorias: bars(m.categorias || [], (r, i) => PALETTE[(i + 5) % PALETTE.length]).map(r => ({...r, seg: 'categoria:' + r.name})), hasCategorias: (m.categorias || []).length > 0,
                 origen: bars(m.origen, (r, i) => PALETTE[(i + 3) % PALETTE.length]).map(r => ({...r, seg: 'origen:' + r.name})),
                 campanas: bars(m.campanas, (r, i) => PALETTE[(i + 1) % PALETTE.length]).map(r => ({...r, seg: 'campana:' + r.name})),
                 asesores: m.asesores.map(a => ({...a, virtual: !!a.virtual, seg: 'asesor:' + a.name})), hasAsesores: m.asesores.length > 0, multi: m.scope !== 'no',
