@@ -2,8 +2,13 @@
 
 *Generado por `bin/gen-docs` desde git. El resumen curado por versión está en [`CHANGELOG.md`](../../CHANGELOG.md).*
 
-## Sin publicar (después de v1.27.49)
+## Sin publicar (después de v1.27.50)
 
+- `00efead` 2026-12-01 — Versión 1.27.51
+
+## v1.27.50
+
+- `6931d22` 2026-12-01 — Versión 1.27.50
 - `2a0e0bc` 2026-12-01 — Versión 1.27.50
 
 ## v1.27.49
