@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.53] - 2026-12-02
+
+### Corregido
+- Panel gerencial: el texto del pie de página («© año EspoCRM») ya no se monta sobre las tarjetas; queda fijo, pequeño y a la derecha, como en el tablero de leads.
+
 ## [1.27.52] - 2026-12-01
 
 ### Corregido
