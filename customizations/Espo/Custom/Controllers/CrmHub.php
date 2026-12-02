@@ -439,6 +439,9 @@ class CrmHub
             }
             // categoría de cliente: el sector con el que se captó (línea «Sector: …» de la descripción del lead)
             $cat = preg_match('/^Sector:\s*(.+)$/mu', (string) $l->get('description'), $mm) ? mb_strtolower(trim($mm[1])) : '';
+            if (preg_match('/autopart|repuesto|^autos?\b/u', $cat)) {
+                $cat = 'autopartes y repuestos';   // autopartes, repuestos para vehículos, repuestos de autos…: una sola categoría
+            }
             $cat = $cat !== '' ? mb_strtoupper(mb_substr($cat, 0, 1)) . mb_substr($cat, 1) : 'Sin categoría';
             $categoria[$cat] = ($categoria[$cat] ?? 0) + 1;
             $push('categoria:' . $cat, $l);

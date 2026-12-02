@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.52] - 2026-12-01
+
+### Corregido
+- Panel gerencial: «Autopartes», «Repuestos para vehículos» y similares se cuentan juntos como «Autopartes y repuestos» en Leads por categoría de cliente.
+
 ## [1.27.51] - 2026-12-01
 
 ### Añadido
