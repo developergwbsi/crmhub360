@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.57] - 2026-12-02
+
+### Corregido
+- Inicio: el Panel gerencial volvió a su forma de antes (sin el espacio en blanco arriba); el recorte del contenido de las tarjetas aplica a las demás tarjetas del escritorio, no a este panel, que crece con la página.
+
 ## [1.27.56] - 2026-12-02
 
 ### Corregido

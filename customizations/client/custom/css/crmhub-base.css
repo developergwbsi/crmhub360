@@ -2038,8 +2038,8 @@ tr.list-row.ch-attn td[data-name="attentionReason"] { color: #b42328; font-weigh
 .ch-panel .ch-kpi .ch-kpi-ic { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 16px; font-size: 28px; line-height: 1; color: var(--tone, var(--ch-primary)); }
 .ch-panel .ch-kpi .ch-kpi-ic > span { display: block; flex: none; width: auto; height: auto; margin: 0; font-size: 28px; line-height: 1; letter-spacing: 0; text-transform: none; color: inherit; text-align: center; }
 
-/* Escritorio (Inicio): el contenido de cada tarjeta respeta su espacio. La cabecera quedó más alta que la de EspoCRM y el cuerpo (altura fija) se salía por abajo, pegando una tarjeta con la siguiente. */
-.dashlet-container .dashlet.panel { display: flex; flex-direction: column; height: 100%; overflow: hidden !important; }
-.dashlet-container .dashlet.panel.has-dropdown-opened { overflow: visible !important; }
-.dashlet-container .dashlet.panel > .panel-heading { flex: none; }
-.dashlet-container .dashlet.panel > .dashlet-body { flex: 1 1 auto; min-height: 0; height: auto !important; overflow: auto; }
+/* Escritorio (Inicio): el contenido de cada tarjeta respeta su espacio (excepto el Panel gerencial, que crece con la página y tiene cabecera fija). La cabecera quedó más alta que la de EspoCRM y el cuerpo (altura fija) se salía por abajo, pegando una tarjeta con la siguiente. */
+.dashlet-container .dashlet.panel:not([data-name="CrmHubPanel"]) { display: flex; flex-direction: column; height: 100%; overflow: hidden !important; }
+.dashlet-container .dashlet.panel:not([data-name="CrmHubPanel"]).has-dropdown-opened { overflow: visible !important; }
+.dashlet-container .dashlet.panel:not([data-name="CrmHubPanel"]) > .panel-heading { flex: none; }
+.dashlet-container .dashlet.panel:not([data-name="CrmHubPanel"]) > .dashlet-body { flex: 1 1 auto; min-height: 0; height: auto !important; overflow: auto; }
