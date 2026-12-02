@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.54] - 2026-12-02
+
+### Corregido
+- Panel gerencial: los iconos de las tarjetas de arriba (leads captados, sin asesor, calificación, cierres) son más grandes y quedan centrados en su recuadro; una regla general los dejaba en 11 px.
+
 ## [1.27.53] - 2026-12-02
 
 ### Corregido

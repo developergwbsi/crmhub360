@@ -2032,3 +2032,8 @@ tr.list-row.ch-attn td[data-name="attentionReason"] { color: #b42328; font-weigh
 .ch-sim-card .ch-ag-mode { display: flex !important; flex-direction: column; gap: 3px; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 14px; color: var(--ch-ink); }
 .ch-sim-card .ch-ag-mode b { display: block; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0; }
 .ch-sim-card .ch-ag-mode small { display: block; font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--ch-muted); }
+
+/* Panel gerencial: iconos de las tarjetas grandes y centrados en su recuadro (antes la regla genérica «.ch-kpi span» los reducía a 11 px) */
+.ch-panel .ch-kpi { padding: 14px 18px; gap: 16px; }
+.ch-panel .ch-kpi .ch-kpi-ic { width: 60px; height: 60px; border-radius: 16px; font-size: 28px; }
+.ch-panel .ch-kpi .ch-kpi-ic > span { display: block; width: auto; margin: 0; font-size: 28px; line-height: 1; letter-spacing: 0; text-transform: none; color: inherit; text-align: center; }
