@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.58] - 2026-12-15
+
+### Añadido
+- Nueva línea de producto RtapHub360 (contact center omnicanal con IA) en la prospección: el buscador puede asignar ciudades propias a cada rubro (`finder.niche_cities`) y sale a Buenos Aires, Córdoba y Rosario solo con los rubros que lo piden; un rubro puede fijar su producto (`finder.niche_product`); y un comercial virtual puede quedar dedicado a un producto (`products`): atiende los leads de ese producto y no entra en el reparto general.
+
 ## [1.27.57] - 2026-12-02
 
 ### Corregido

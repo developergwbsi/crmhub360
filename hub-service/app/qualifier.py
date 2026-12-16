@@ -43,6 +43,13 @@ def _company_ctx(tenant: dict) -> str:
     return f"EMPRESA: {tenant.get('name')}\n{co.get('about', '')}\nPRODUCTOS Y SERVICIOS:\n{co.get('services', '')}"
 
 
+def _niche_product(tenant: dict, row: dict) -> str:
+    """Producto fijado para el rubro del prospecto (settings.finder.niche_product = {rubro: slug}); '' si el rubro no tiene uno."""
+    m = ((tenant.get("settings") or {}).get("finder") or {}).get("niche_product") or {}
+    n = str(row.get("niche") or row.get("industry") or "").strip().lower()
+    return str(m.get(n) or "")
+
+
 async def qualify_one(tenant: dict, row: dict, cfg: dict) -> dict | None:
     icp = prospects.icp(tenant)
     names = products.names(tenant["slug"]) or PRODUCT_NAMES   # el catálogo de la empresa manda; sin catálogo, los productos estándar
@@ -55,7 +62,11 @@ async def qualify_one(tenant: dict, row: dict, cfg: dict) -> dict | None:
     except Exception as e:
         log.warning("calificar %s: %s", row["id"], str(e)[:120]); return None
     g = d.get("grade") if d.get("grade") in GRADES else "C"
-    q = {"grade": g, "product": d.get("product") if d.get("product") in names else next(iter(names)), "angle": str(d.get("angle") or "")[:300], "why": str(d.get("why") or "")[:300], "flags": [str(x)[:60] for x in (d.get("flags") or [])][:6]}
+    prod = d.get("product") if d.get("product") in names else next(iter(names))
+    forced = _niche_product(tenant, row)
+    if forced in names:   # los rubros de una línea propia (settings.finder.niche_product) siempre llevan su producto
+        prod = forced
+    q = {"grade": g, "product": prod, "angle": str(d.get("angle") or "")[:300], "why": str(d.get("why") or "")[:300], "flags": [str(x)[:60] for x in (d.get("flags") or [])][:6]}
     en = {**(row.get("enrichment") or {}), "qualifier": q}
     with db.pool.connection() as c:
         c.execute("UPDATE prospects SET enrichment=%s::jsonb, score=%s, updated_at=now() WHERE id=%s", (json.dumps(en), round((row["rules_score"] or 0) * 0.3 + GRADES[g] * 0.7), row["id"]))

@@ -136,12 +136,20 @@ def _wrr(slug: str, key_prefix: str, parts: list[tuple[str, int]]) -> str:
     return pick
 
 
+def dedicated(tenant: dict, product: str | None) -> str | None:
+    """Id del comercial virtual dedicado a ese producto (agente con `products` = [slug…]), si existe, está activo y en automático. Así los leads de una línea la atiende quien la conoce."""
+    if not product or not licensed(tenant):
+        return None
+    a = next((x for x in agents(tenant) if x.get("enabled", True) and x["config"]["mode"] == "auto" and product in (x.get("products") or [])), None)
+    return a["id"] if a else None
+
+
 def pick_attendant(tenant: dict) -> dict:
     """¿Quién atiende un lead nuevo? {human: bool, agent: id|None}.
     «shared»: los humanos reciben la asignación de siempre y un comercial virtual atiende el lead (si hay varios, rotan según su peso).
     «split»: cada lead va a UNO —al grupo de asesores humanos o a un comercial virtual— según los pesos."""
     slug, d = tenant["slug"], dispatch_cfg(tenant)
-    live = [a for a in agents(tenant) if a.get("enabled", True) and a["config"]["mode"] == "auto"] if licensed(tenant) else []
+    live = [a for a in agents(tenant) if a.get("enabled", True) and a["config"]["mode"] == "auto" and not a.get("products")] if licensed(tenant) else []   # los dedicados a un producto no entran en el reparto general
     w = lambda k: d["weights"].get(k, 1)
     if d["mode"] == "split":
         parts = [("humans", w("humans"))] + [(a["id"], w(a["id"])) for a in live]

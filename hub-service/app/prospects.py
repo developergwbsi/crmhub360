@@ -309,7 +309,8 @@ async def promote(tenant: dict, ids: list[int] | None = None, limit: int | None 
             except Exception:
                 pass
             try:
-                await agent.on_lead(tenant, lead_id, agent_id, decided=bool(agent_id))
+                aid = agent_id or agent.dedicated(tenant, str((en.get("qualifier") or {}).get("product") or (r.get("raw") or {}).get("oferta") or ""))   # una línea con comercial propio (p. ej. RtapHub360)
+                await agent.on_lead(tenant, lead_id, aid, decided=bool(aid))
             except Exception as e:
                 log.warning("encolar en el comercial virtual: %s", str(e)[:100])
         except Exception as e:

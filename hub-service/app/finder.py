@@ -91,6 +91,7 @@ CHAINS = 1500   # negocios con más reseñas que esto suelen ser cadenas grandes
 
 
 CITIES = [{"city": "Bogotá", "country": "CO"}, {"city": "Medellín", "country": "CO"}, {"city": "Cali", "country": "CO"}, {"city": "Barranquilla", "country": "CO"}, {"city": "Lima", "country": "PE"}]
+EXTRA_CITIES = [{"city": "Buenos Aires", "country": "AR"}, {"city": "Córdoba", "country": "AR"}, {"city": "Rosario", "country": "AR"}]   # solo para rubros con ciudades propias (settings.finder.niche_cities)
 
 
 def _maps_queries(tenant: dict, niches: list[str], k: int) -> list[tuple]:
@@ -101,13 +102,19 @@ def _maps_queries(tenant: dict, niches: list[str], k: int) -> list[tuple]:
     cities = [c for c in (st.get("cities") or ([{"city": st["city"], "country": "CO"}] if st.get("city") else CITIES)) if isinstance(c, dict) and c.get("city")]
     lim = datetime.now(timezone.utc).timestamp() - 45 * 86400
     done = {q for q, t in (st.get("maps_done") or {}).items() if t > lim}
+    nc = {str(k).lower(): [str(x).lower() for x in v] for k, v in (st.get("niche_cities") or {}).items() if isinstance(v, list)}   # settings.finder.niche_cities = {rubro: [ciudades]}
     per = []
+    base = {str(c["city"]).lower() for c in cities}
+    cities = cities + [c for c in (st.get("extra_cities") or EXTRA_CITIES) if isinstance(c, dict) and c.get("city") and str(c["city"]).lower() not in base]
     for c in cities:
         city, cc = str(c["city"]), str(c.get("country") or "CO").upper()[:2]
         zonas = list(st.get("zones") or (ZONAS_PRIO + ZONAS)) if city.lower().startswith("bogot") else [""]
         lst = []
-        for z in zonas:
-            for n in niches:
+        for n in niches:
+            where = nc.get(n.lower())   # rubro con ciudades propias (p. ej. los de RtapHub360): solo se busca ahí y sin recorrer barrios
+            if (where is not None and city.lower() not in where) or (where is None and city.lower() not in base):
+                continue
+            for z in ([""] if where is not None else zonas):
                 q = f"{n} {z} {city}".replace("  ", " ").strip()
                 if q not in done:
                     lst.append((n, q, cc, cc.lower()))
