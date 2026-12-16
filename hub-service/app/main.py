@@ -2720,7 +2720,7 @@ async def qualifier_run(tenant: dict = Depends(tenant_auth)):
 @app.post("/v1/proposals/seed")
 def proposals_seed(tenant: dict = Depends(tenant_auth)):
     """Crea (o actualiza) las presentaciones estándar de los productos de la empresa."""
-    wa = re.sub(r"\D", "", str((tenant.get("settings") or {}).get("gupshup_source") or ""))
+    wa = proposals.contact_wa(tenant)
     return {"created": proposals.seed_defaults(tenant["slug"], tenant.get("name") or "", wa)}
 
 

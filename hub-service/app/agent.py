@@ -1098,7 +1098,7 @@ async def _deliver(tenant: dict, cfg: dict, lead: dict, channel: str, message: s
                 atts = proposals.attachments_for(tenant["slug"], message.replace(proposals.NBSP, " "))
             except Exception as e:
                 log.warning("adjuntos del correo: %s", str(e)[:100])
-        wa = re.sub(r"\D", "", str(((tenant.get("settings") or {}).get("gupshup_source")) or ""))
+        wa = proposals.contact_wa(tenant)
         footer, headers = "", {"Content-Language": "es"}
         if proactive and outbound_on(cfg):   # correo en frío: quién escribe y baja de un clic (también en la cabecera List-Unsubscribe)
             url = compliance.unsub_url(tenant["slug"], lead_id)

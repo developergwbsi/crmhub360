@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.27.59] - 2026-12-15
+
+### Cambiado
+- El «Escríbenos por WhatsApp» de los correos y de las presentaciones usa ahora el número de contacto de la empresa (`settings.contact_whatsapp`, p. ej. el de la persona de contacto) y, si no hay, la línea del chatbot.
+
 ## [1.27.58] - 2026-12-15
 
 ### Añadido

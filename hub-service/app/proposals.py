@@ -23,6 +23,13 @@ def ensure_schema() -> None:
         c.execute(SCHEMA)
 
 
+def contact_wa(tenant: dict) -> str:
+    """Número de WhatsApp que se muestra a los clientes en «Escríbenos» (correos y presentaciones): settings.contact_whatsapp (p. ej. el de la persona de contacto)
+    y, si no hay, la línea del chatbot (gupshup_source). Solo dígitos, con indicativo."""
+    st = (tenant.get("settings") or {})
+    return re.sub(r"\D", "", str(st.get("contact_whatsapp") or st.get("gupshup_source") or ""))
+
+
 def url(tenant: str, slug: str) -> str:
     return f"https://{os.environ.get('MEET_HOST', '')}/p/{tenant}/{slug}"
 
